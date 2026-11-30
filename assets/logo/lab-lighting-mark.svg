@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1503.126 1503.126" width="1503.126" height="1503.126" fill="none">
-<path d="M 200.000 464.688 L 872.969 464.688 L 872.969 1126.563 L 1303.126 1126.563 L 1303.126 1038.438 L 961.094 1038.438 L 961.094 376.563 L 200.000 376.563 Z" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1361.250 1361.250" width="1361.250" height="1361.250" fill="none">
+<path d="M 508.750 305.625 L 602.500 305.625 L 602.500 1055.625 L 508.750 1055.625 Z" fill="currentColor"/>
+<path d="M 508.750 961.875 L 1196.250 961.875 L 1196.250 1055.625 L 508.750 1055.625 Z" fill="currentColor"/>
+<path d="M 165.000 305.625 L 602.500 305.625 L 602.500 399.375 L 165.000 399.375 Z" fill="currentColor"/>
 </svg>
