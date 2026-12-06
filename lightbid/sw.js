@@ -1,5 +1,5 @@
 // Lab Quote service worker: cache the app shell so it works offline.
-const CACHE = 'lab-quote-v4';
+const CACHE = 'lab-quote-v5';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
