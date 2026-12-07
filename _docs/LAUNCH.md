@@ -13,14 +13,14 @@ The site is served by GitHub Pages from the `main` branch (root folder, custom d
 | `brand-test/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | same names at `/` | Replace the old bulb icon everywhere, including legal and QuickBooks pages, which already link to these names |
 | `brand-test/favicon.svg`, `icon-512.png` | `/favicon.svg`, `/icon-512.png` | New files. `icon-512.png` is the logo named in the page's business data |
 | `brand-test/sitemap.xml` | `/sitemap.xml` | Same two URLs as today; set the homepage date to launch day |
-| `brand-test/brand/logo-light.png`, `logo-dark.png` | `/logo-light.png`, `/logo-dark.png` | **Optional.** Puts the new logo in the header of the legal, QuickBooks and quote-tool pages without editing them |
+| `brand-test/brand/logo-light.png`, `logo-dark.png` | `/logo-light.png`, `/logo-dark.png` | **Optional.** Puts the new logo in the header of the legal and QuickBooks pages without editing them |
 
 The homepage uses relative paths for its own files (`media/...`, `favicon.svg`) and root paths for other pages (`/privacy.html`, `/terms.html`), so it works unchanged once it sits at the root.
 
 ## What stays exactly as it is
 
 - `CNAME`, `robots.txt`
-- `privacy.html`, `terms.html`, `legal/*`, `qbo/*`, `tools/quote.html`
+- `privacy.html`, `terms.html`, `legal/*`, `qbo/*`
 - `pricing.html`, `process.html`, `system.html`, `faq.html`, `book.html` (see the mapping below)
 - `img/`, `ads/`, `assets/`, `logo-*.png` (unless you take the optional logo swap). Keep `img/hero.jpg`: older ads and social shares still point at it.
 - The lead form endpoint (FormSubmit to `info@lablightingmt.com`), the Meta Pixel (`1125681833186931`) and the Google address lookup key. The new page carries all three over unchanged.
@@ -37,7 +37,7 @@ No new redirects are needed. The four section pages and the booking page are alr
 | `/faq.html` | Redirect to `/#faq` | Unchanged file. Lands on the new **FAQ** section |
 | `/book.html` | Redirect to `/#book` | Unchanged file. Lands on the new **measurement form** |
 | `/privacy.html`, `/terms.html` | Full pages | Unchanged. Linked from the new footer |
-| `/legal/*`, `/qbo/*`, `/tools/quote.html` | Full pages, not linked from the homepage | Unchanged |
+| `/legal/*`, `/qbo/*` | Full pages, not linked from the homepage | Unchanged |
 
 Old in-page links from ads or bookmarks also keep working. The new page answers every anchor the old homepage had:
 
@@ -87,7 +87,7 @@ git mv brand-test/favicon.svg favicon.svg
 git mv brand-test/icon-512.png icon-512.png
 git mv -f brand-test/sitemap.xml sitemap.xml
 
-# 5. OPTIONAL: new logo on the legal, QuickBooks and quote-tool pages
+# 5. OPTIONAL: new logo on the legal and QuickBooks pages
 git mv -f brand-test/brand/logo-light.png logo-light.png
 git mv -f brand-test/brand/logo-dark.png logo-dark.png
 
@@ -131,7 +131,7 @@ GitHub Pages rebuilds automatically. Give it two minutes, then hard-refresh.
 3. Type an address in the form: Google suggestions appear and a pick shows "Verified".
 4. With the Meta Pixel Helper browser extension: `PageView` on load, `Lead` after a successful request, `Contact` when you tap the phone number.
 5. Open `/pricing.html`, `/process.html`, `/system.html`, `/faq.html`, `/book.html`: each jumps to its section.
-6. Open `/privacy.html`, `/terms.html`, `/qbo/launch.html`, `/tools/quote.html`: all still load.
+6. Open `/privacy.html`, `/terms.html`, `/qbo/launch.html`: all still load.
 7. Paste the homepage URL into Facebook's Sharing Debugger and press "Scrape again" so shares pick up the new image.
 8. In Google Search Console, resubmit `sitemap.xml` and request indexing of the homepage.
 
@@ -172,6 +172,6 @@ The old site is back within two minutes. Leads sent while the new page was live 
 ## Things the launch does not change (decide separately)
 
 - Public pricing copy (homepage, FAQ, terms) now describes package pricing, not a per-foot rate. No dollar amounts or price ranges are published on the public site.
-- `tools/quote.html` (the internal quote tool, hidden from search engines and not linked from the homepage) still contains a retired per-foot calculator. Current quotes are built in Lab Quote at `/lightbid/`.
-- The legal, QuickBooks and quote-tool pages keep their current layout and typeface. With the optional logo swap they at least carry the new mark.
+- The retired internal quote tool at `/tools/quote.html` was removed from the public site. Current quotes are built in Lab Quote at `/lightbid/`.
+- The legal and QuickBooks pages keep their current layout and typeface. With the optional logo swap they at least carry the new mark.
 - The old homepage's extra scripts (smooth scrolling, the 3D intro) and `assets/` are no longer loaded by anything. They can be deleted in a later cleanup.

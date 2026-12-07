@@ -55,7 +55,7 @@ The day/night section needs a matched pair. The repo has no true daytime photo t
 |------|------------|
 | `media/og.jpg` (1200 x 630) | Share image: photo 1 with the Lab Lighting lockup, tagline and "Kalispell, MT / Flathead Valley" set over it. |
 | `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | The F54D logo mark (the run-L, approved Nov 30, 2026) in cream on the brand's near black. The 16 and 32 px sizes and `favicon.svg` use the mark snapped to whole pixels so the strokes stay sharp in browser tabs. |
-| `assets/logo/lab-lighting-logo.svg`, `assets/logo/lab-lighting-mark.svg` | Master files for the F54D logo: outlined, one colour (`fill="currentColor"`); the stepped run is the L of LAB. The homepage and the legal, QuickBooks and quote-tool headers draw the logo inline from these paths. |
+| `assets/logo/lab-lighting-logo.svg`, `assets/logo/lab-lighting-mark.svg` | Master files for the F54D logo: outlined, one colour (`fill="currentColor"`); the stepped run is the L of LAB. The homepage and the legal and QuickBooks headers draw the logo inline from these paths. |
 | Inline SVG drawings in `index.html` | Logo, eave section, takeoff, scenes, finish match and app schematic. Drawn for this project. |
 
 ## Fonts
