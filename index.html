@@ -26,7 +26,7 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <!-- End Meta Pixel Code -->
-<title>Permanent Lighting in Kalispell &amp; the Flathead Valley | Lab Lighting</title>
+<title>Permanent Lighting in Kalispell & the Flathead Valley | Lab Lighting</title>
 <meta name="description" content="Permanent architectural lighting built into Flathead Valley homes. Measured on site, all-inclusive, and you never hang lights again. Free measurement in Kalispell, MT.">
 <link rel="canonical" href="https://lablightingmt.com/">
 <meta property="og:type" content="website">
@@ -1087,8 +1087,8 @@ details[open] .pm::after{display:none}
   <div class="field lf-photo"><label for="lf-photo">Photo of the front of your home <span class="opt">(optional)</span></label>
     <label class="lf-drop" for="lf-photo"><input id="lf-photo" name="attachment" type="file" accept="image/*"><span class="lf-drop-t" id="lfPhotoT"><b>Add a photo, get your mockup</b>Snap the front of your house from the street. We'll send it back lit up at night with your quote.</span><img id="lfPhotoPrev" alt="" hidden></label></div>
   <fieldset class="field lf-consent"><legend class="lf-legend">Text messages <span class="opt">(optional)</span></legend><div class="lf-checks">
-    <label class="lf-check"><input type="checkbox" name="sms_consent_transactional" value="yes"><span class="lf-box" aria-hidden="true"></span><span class="lf-check-t">I consent to receive non-marketing text messages from Lab Lighting LLC about my estimate, design mockups, scheduling, install updates, and service follow-ups. Message frequency varies, message &amp; data rates may apply. Reply HELP for assistance, reply STOP to opt out.</span></label>
-    <label class="lf-check"><input type="checkbox" name="sms_consent_marketing" value="yes"><span class="lf-box" aria-hidden="true"></span><span class="lf-check-t">I consent to receive marketing text messages from Lab Lighting LLC, including seasonal lighting offers and promotions. Message frequency varies, message &amp; data rates may apply. Reply HELP for assistance, reply STOP to opt out.</span></label>
+    <label class="lf-check"><input type="checkbox" name="sms_consent_transactional" value="yes"><span class="lf-box" aria-hidden="true"></span><span class="lf-check-t">I consent to receive non-marketing text messages from Lab Lighting LLC about my estimate, design mockups, scheduling, install updates, and service follow-ups. Message frequency varies, message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.</span></label>
+    <label class="lf-check"><input type="checkbox" name="sms_consent_marketing" value="yes"><span class="lf-box" aria-hidden="true"></span><span class="lf-check-t">I consent to receive marketing text messages from Lab Lighting LLC, including seasonal lighting offers and promotions. Message frequency varies, message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.</span></label>
   </div></fieldset>
   <div class="lf-hp" aria-hidden="true"><label>Leave blank<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn" type="submit">Get your measurement</button>
@@ -1099,6 +1099,8 @@ details[open] .pm::after{display:none}
 <script>
 (function(){
   var LEAD_EMAIL_ENDPOINT="https://formsubmit.co/ajax/info@lablightingmt.com"; /* website leads are emailed straight to info@lablightingmt.com (no n8n) */
+  var LEAD_GHL_ENDPOINT="https://kcmorhxormjrgxltahyy.supabase.co/functions/v1/web-lead"; /* extra copy into GHL; the thank-you message does not depend on this */
+  var formStarted=Date.now();
   var f=document.getElementById('labForm'),note=document.getElementById('lfNote'),btn=f.querySelector('button[type=submit]');
   function say(msg,cls){note.className='lf-note '+(cls||'');note.innerHTML=msg;}
   var pin=f.elements.attachment,prev=document.getElementById('lfPhotoPrev'),pt=document.getElementById('lfPhotoT'),ptHTML=pt?pt.innerHTML:'';
@@ -1153,6 +1155,7 @@ details[open] .pm::after{display:none}
     };
     if(payload.email) mail._replyto=payload.email;
     var PH=f.elements.attachment&&f.elements.attachment.files&&f.elements.attachment.files[0];
+    try{fetch(LEAD_GHL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},payload,{t:Date.now()-formStarted,photo:!!PH})),keepalive:true}).catch(function(){})}catch(err){}
     if(PH){
       mail._subject='Website request + PHOTO: '+name+' · '+payload.address;
       mail['Photo']='Attached: make their night mockup';
