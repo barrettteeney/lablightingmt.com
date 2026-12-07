@@ -47,7 +47,7 @@ Old in-page links from ads or bookmarks also keep working. The new page answers 
 | `#services`, `#why` | Work |
 | `#app` | How it works |
 | `#track` | System |
-| `#quote` | Pricing (the calculator) |
+| `#quote` | Pricing (how we price) |
 | `#scenes` | Gallery |
 | `#about` | Measurement form |
 | `#coverage`, `#contact` | Footer |
@@ -171,7 +171,7 @@ The old site is back within two minutes. Leads sent while the new page was live 
 
 ## Things the launch does not change (decide separately)
 
-- `terms.html` still describes price adjustments "at the same per-foot rate". It shows no dollar figure, but the wording is from the old pricing.
-- `tools/quote.html` (the internal quote tool, hidden from search engines) still works on a fixed per-foot figure. The public homepage no longer shows one.
+- Public pricing copy (homepage, FAQ, terms) now describes package pricing, not a per-foot rate. No dollar amounts or price ranges are published on the public site.
+- `tools/quote.html` (the internal quote tool, hidden from search engines and not linked from the homepage) still contains a retired per-foot calculator. Current quotes are built in Lab Quote at `/lightbid/`.
 - The legal, QuickBooks and quote-tool pages keep their current layout and typeface. With the optional logo swap they at least carry the new mark.
 - The old homepage's extra scripts (smooth scrolling, the 3D intro) and `assets/` are no longer loaded by anything. They can be deleted in a later cleanup.
