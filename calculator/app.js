@@ -8,9 +8,7 @@ import {
   quote,
 } from "./margin.js";
 
-const OPEN_KEY = "lab-margin-open-2";
 const STATE_KEY = "lab-margin-inputs";
-const PASS_HASH = "315801915e7670f4284358659a56a8bcafbbe302f559f1208aed89776b1a51e4";
 
 const NAMES = {
   materials: "Materials",
@@ -32,23 +30,6 @@ function storageGet(key) {
 }
 function storageSet(key, value) {
   try { localStorage.setItem(key, value); } catch { /* private mode */ }
-}
-function storageDel(key) {
-  try { localStorage.removeItem(key); } catch { /* private mode */ }
-}
-
-async function sha256(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function showGate() {
-  document.documentElement.classList.add("gate");
-  document.documentElement.classList.remove("ready");
-}
-function showApp() {
-  document.documentElement.classList.add("ready");
-  document.documentElement.classList.remove("gate");
 }
 
 function loadState() {
@@ -422,41 +403,11 @@ function bind() {
   $("see-split").addEventListener("click", () => {
     $("split").scrollIntoView({ behavior: "smooth" });
   });
-  $("lock").addEventListener("click", () => {
-    storageDel(OPEN_KEY);
-    showGate();
-    $("pass").value = "";
-    $("gate-error").hidden = true;
-    $("pass").focus();
-  });
   document.addEventListener("focusin", (e) => {
     const t = e.target;
-    if (t instanceof HTMLInputElement && t.inputMode === "decimal" && t.id !== "pass") t.select();
-  });
-
-  $("gate-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const typed = $("pass").value.normalize("NFKC").trim().toLowerCase();
-    let hash = "";
-    try { hash = await sha256(typed); } catch { hash = ""; }
-    if (!typed || hash !== PASS_HASH) {
-      $("gate-error").hidden = false;
-      $("pass").focus();
-      return;
-    }
-    storageSet(OPEN_KEY, "1");
-    $("gate-error").hidden = true;
-    $("pass").value = "";
-    paint();
-    showApp();
-    $("feet").focus();
+    if (t instanceof HTMLInputElement && t.inputMode === "decimal") t.select();
   });
 }
 
 bind();
-if (storageGet(OPEN_KEY) === "1") {
-  paint();
-  showApp();
-} else {
-  showGate();
-}
+paint();

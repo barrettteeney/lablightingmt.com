@@ -26,29 +26,14 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-#gate,#app{display:none}
-html.gate #gate{display:flex}
-html.ready #app{display:block}
-
-#gate{
-  min-height:100dvh;
-  background:var(--ink);
-  color:var(--bone);
-  align-items:center;
-  justify-content:center;
-  padding:24px 20px calc(24px + env(safe-area-inset-bottom));
-}
-#gate-form{width:min(100%,420px)}
-#gate .logo{height:48px;width:auto;margin-bottom:28px}
-.kicker,.appname,.lbl,.idx{
+.appname,.lbl,.idx{
   font-family:var(--mono);
   font-weight:500;
   font-size:.6875rem;
   letter-spacing:.14em;
   text-transform:uppercase;
 }
-.kicker{margin:0 0 8px;color:rgba(246,243,238,.72)}
-#gate h1,.sheet h2,.hero{
+.sheet h2,.hero{
   font-family:var(--sans);
   font-weight:800;
   font-stretch:125%;
@@ -57,21 +42,11 @@ html.ready #app{display:block}
   line-height:.95;
   margin:0;
 }
-#gate h1{font-size:2.6rem;margin-bottom:12px}
-.gate-note,.note,.detail,.hint{
+.note,.detail,.hint{
   color:var(--mute);
   font-size:.875rem;
   margin:8px 0 0;
 }
-#gate .gate-note{color:rgba(246,243,238,.72);margin-bottom:18px}
-#gate .lbl{color:rgba(246,243,238,.72)}
-#gate .field input{
-  background:transparent;
-  color:var(--bone);
-  border-color:rgba(246,243,238,.4);
-}
-.gate-error{color:var(--bone);background:var(--red);display:inline-block;margin:10px 0 0;padding:4px 8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.04em}
-#gate .btn{margin-top:16px}
 
 .stick{
   position:sticky;
@@ -90,18 +65,6 @@ html.ready #app{display:block}
 }
 .top .logo{height:30px;width:auto}
 .appname{margin:0;padding-left:10px;border-left:1px solid rgba(246,243,238,.35);color:rgba(246,243,238,.8)}
-.lock{
-  margin-left:auto;
-  min-height:36px;
-  padding:0 12px;
-  background:transparent;
-  color:var(--bone);
-  border:1px solid rgba(246,243,238,.4);
-  font-family:var(--mono);
-  font-size:.6875rem;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
 .summary{padding:12px 16px 10px}
 .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hero{font-family:var(--mono);font-weight:500;font-stretch:normal;text-transform:none;letter-spacing:-.03em;font-size:clamp(1.25rem,5.6vw,1.65rem);font-variant-numeric:tabular-nums}

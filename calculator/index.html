@@ -15,36 +15,13 @@
 <link rel="icon" type="image/png" href="/lightbid/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/lightbid/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./app.css">
-<script>
-try {
-  if (localStorage.getItem("lab-margin-open-2") !== "1") document.documentElement.classList.add("gate");
-} catch (e) {
-  document.documentElement.classList.add("gate");
-}
-</script>
 </head>
 <body>
-<main id="gate">
-  <form id="gate-form" autocomplete="on">
-    <img class="logo" src="/lightbid/brand/lockup-bone.svg" alt="Lab Lighting">
-    <p class="kicker">Owners</p>
-    <h1>Job margin</h1>
-    <p class="gate-note">Enter the passcode once on this phone.</p>
-    <label class="field">
-      <span class="lbl">Passcode</span>
-      <input id="pass" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
-    </label>
-    <p id="gate-error" class="gate-error" hidden>Wrong passcode.</p>
-    <button class="btn" type="submit">Open</button>
-  </form>
-</main>
-
 <div id="app">
   <div class="stick">
     <header class="top">
       <img class="logo" src="/lightbid/brand/lockup-bone.svg" alt="Lab Lighting">
       <p class="appname">Margin</p>
-      <button class="lock" type="button" id="lock">Lock</button>
     </header>
     <section class="summary" aria-label="Result">
       <div class="sum-grid">
