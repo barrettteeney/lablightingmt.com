@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /calculator
 
 Sitemap: https://lablightingmt.com/sitemap.xml

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151515">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Margin">
+<title>Job margin · Lab Lighting</title>
+<link rel="icon" type="image/png" href="/lightbid/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/lightbid/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./app.css">
+<script>
+try {
+  if (localStorage.getItem("lab-margin-open") !== "1") document.documentElement.classList.add("gate");
+} catch (e) {
+  document.documentElement.classList.add("gate");
+}
+</script>
+</head>
+<body>
+<main id="gate">
+  <form id="gate-form" autocomplete="on">
+    <img class="logo" src="/lightbid/brand/lockup-bone.svg" alt="Lab Lighting">
+    <p class="kicker">Owners</p>
+    <h1>Job margin</h1>
+    <p class="gate-note">Enter the passcode once on this phone.</p>
+    <label class="field">
+      <span class="lbl">Passcode</span>
+      <input id="pass" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    </label>
+    <p id="gate-error" class="gate-error" hidden>Wrong passcode.</p>
+    <button class="btn" type="submit">Open</button>
+  </form>
+</main>
+
+<div id="app">
+  <div class="stick">
+    <header class="top">
+      <img class="logo" src="/lightbid/brand/lockup-bone.svg" alt="Lab Lighting">
+      <p class="appname">Margin</p>
+      <button class="lock" type="button" id="lock">Lock</button>
+    </header>
+    <section class="summary" aria-label="Result">
+      <div class="sum-grid">
+        <div>
+          <p class="lbl">Price</p>
+          <p class="hero" id="sum-price">$0</p>
+          <p class="sub" id="sum-rate">— / ft</p>
+        </div>
+        <div>
+          <p class="lbl">Profit</p>
+          <p class="hero" id="sum-profit">$0</p>
+          <p class="sub" id="sum-profit-meta"><span id="sum-profit-flag">—</span></p>
+        </div>
+      </div>
+      <p class="matline"><span class="lbl">Materials</span> <span id="sum-mat">—</span></p>
+      <button class="textbtn" type="button" id="see-split">Full split</button>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <form id="calc" autocomplete="off">
+      <section class="block">
+        <div class="sheet"><span class="idx">01</span><h2>Job</h2></div>
+        <div class="pair">
+          <label class="field">
+            <span class="lbl">Total job feet</span>
+            <input id="feet" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+          <label class="field">
+            <span class="lbl">Price per foot</span>
+            <input id="price-per-foot" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <p class="note">Price is feet times this rate.</p>
+      </section>
+
+      <section class="block">
+        <div class="sheet"><span class="idx">02</span><h2>Materials</h2></div>
+        <label class="field">
+          <span class="lbl">Materials per ft (track, lights, jumps, connectors, wire, hardware, waste)</span>
+          <input id="materials-per-foot" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        </label>
+        <p class="note">High-end average. Does not include shipping or the power supply.</p>
+
+        <p class="lbl group">Power supplies</p>
+        <div id="supplies"></div>
+        <button class="btn line" type="button" id="add-row">Add row</button>
+        <p class="note">Single box covers 120 ft. Dual box covers 240 ft. Unit price is per box.</p>
+        <p id="coverage" class="hint" hidden></p>
+
+        <p class="lbl group">Shipping</p>
+        <div class="seg" role="group" aria-label="Shipping mode">
+          <button type="button" id="ship-per-btn" aria-pressed="true">Per foot</button>
+          <button type="button" id="ship-flat-btn" aria-pressed="false">Flat</button>
+        </div>
+        <label class="field" id="ship-per-field">
+          <span class="lbl">Per installed foot</span>
+          <input id="shipping-per-foot" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        </label>
+        <label class="field" id="ship-flat-field" hidden>
+          <span class="lbl">Flat amount</span>
+          <input id="shipping-flat" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        </label>
+      </section>
+
+      <section class="block">
+        <div class="sheet"><span class="idx">03</span><h2>Labor and rental</h2></div>
+        <div class="pair">
+          <label class="field">
+            <span class="lbl">Labor $ / ft / tech</span>
+            <input id="labor-per-foot" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+          <label class="field">
+            <span class="lbl">Techs</span>
+            <input id="techs" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <p class="note">Labor is feet times the rate times techs.</p>
+
+        <p class="lbl group">Equipment rental</p>
+        <div class="seg" role="group" aria-label="Equipment rental">
+          <button type="button" id="rent-yes" aria-pressed="true">Yes</button>
+          <button type="button" id="rent-no" aria-pressed="false">No</button>
+        </div>
+        <div id="rental-fields">
+          <div class="seg" role="group" aria-label="Rental mode">
+            <button type="button" id="rent-flat-btn" aria-pressed="true">Flat</button>
+            <button type="button" id="rent-ft-btn" aria-pressed="false">Per foot</button>
+          </div>
+          <label class="field" id="rent-flat-field">
+            <span class="lbl">Flat cost</span>
+            <input id="rental-flat" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+          <label class="field" id="rent-ft-field" hidden>
+            <span class="lbl">Cost per foot</span>
+            <input id="rental-per-foot" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="lbl">CAC, cost to acquire the customer</span>
+          <input id="cac" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        </label>
+      </section>
+
+      <section class="block">
+        <div class="sheet"><span class="idx">04</span><h2>Extras</h2></div>
+        <p class="note">Leave these at 0 unless this job needs them. They do not change the result until you set them.</p>
+        <div class="pair">
+          <label class="field">
+            <span class="lbl">Overhead % of price</span>
+            <input id="overhead-pct" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+          <label class="field">
+            <span class="lbl">Warranty reserve % of price</span>
+            <input id="warranty-pct" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">Other job costs $</span>
+          <input id="other-costs" inputmode="decimal" autocomplete="off" enterkeyhint="done">
+        </label>
+        <button class="btn line" type="button" id="reset">Reset to defaults</button>
+      </section>
+    </form>
+
+    <section class="block" id="split">
+      <div class="sheet"><span class="idx">05</span><h2>Split</h2></div>
+      <div id="bar" class="bar" role="img" aria-label="Price split"></div>
+      <div id="legend" class="legend"></div>
+      <p id="shortfall" class="hint" hidden></p>
+      <div id="lines"></div>
+      <div class="line total">
+        <span class="line-name">Total costs</span>
+        <span class="line-amt" id="total-costs"></span>
+        <span class="line-pct" id="total-costs-pct"></span>
+      </div>
+      <div class="line profit">
+        <span class="line-name">Profit<span class="detail" id="profit-detail"></span></span>
+        <span class="line-amt" id="profit"></span>
+        <span class="line-pct" id="profit-pct"></span>
+      </div>
+      <div class="line">
+        <span class="line-name">Gross margin<span class="detail">Price minus materials, power, shipping, labor and rental.</span></span>
+        <span class="line-amt" id="gross"></span>
+        <span class="line-pct" id="gross-pct"></span>
+      </div>
+
+      <div class="targets">
+        <p>
+          <span class="lbl">Materials flag</span>
+          Green at or under <input id="materials-green" inputmode="decimal" aria-label="Materials green at or under percent">%.
+          Yellow through <input id="materials-yellow" inputmode="decimal" aria-label="Materials yellow through percent">%.
+          Red above that.
+        </p>
+        <p>
+          <span class="lbl">Profit flag</span>
+          Green at or over <input id="profit-green" inputmode="decimal" aria-label="Profit green at or over percent">%.
+          Yellow from <input id="profit-yellow" inputmode="decimal" aria-label="Profit yellow from percent">%.
+          Red under that.
+        </p>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
