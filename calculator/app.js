@@ -8,9 +8,9 @@ import {
   quote,
 } from "./margin.js";
 
-const OPEN_KEY = "lab-margin-open";
+const OPEN_KEY = "lab-margin-open-2";
 const STATE_KEY = "lab-margin-inputs";
-const PASS_HASH = "379ef60044173432d5351adccf825989318c83b0254480d5838c8f8b55b7181d";
+const PASS_HASH = "315801915e7670f4284358659a56a8bcafbbe302f559f1208aed89776b1a51e4";
 
 const NAMES = {
   materials: "Materials",
