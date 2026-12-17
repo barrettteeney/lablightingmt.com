@@ -9,6 +9,7 @@ import {
 } from "./margin.js";
 
 const STATE_KEY = "lab-margin-inputs";
+const CAC_MIGRATION_KEY = "lab-margin-cac-250";
 
 const NAMES = {
   materials: "Materials",
@@ -32,11 +33,21 @@ function storageSet(key, value) {
   try { localStorage.setItem(key, value); } catch { /* private mode */ }
 }
 
+function isOldDefaultCac(value) {
+  if (value == null || String(value).trim() === "") return false;
+  const n = Number(String(value).trim().replace(/[$,\s]/g, ""));
+  return n === 300;
+}
+
 function loadState() {
   const base = blankState();
+  const migrated = storageGet(CAC_MIGRATION_KEY) === "1";
   let raw = null;
   try { raw = JSON.parse(storageGet(STATE_KEY) || "null"); } catch { raw = null; }
-  if (!raw || typeof raw !== "object") return base;
+  if (!raw || typeof raw !== "object") {
+    if (!migrated) storageSet(CAC_MIGRATION_KEY, "1");
+    return base;
+  }
   const next = { ...base, ...raw };
   next.supplies = Array.isArray(raw.supplies)
     ? raw.supplies.map((row, i) => normalizeRow(row, i))
@@ -44,6 +55,11 @@ function loadState() {
   if (next.shippingMode !== "flat") next.shippingMode = "perFoot";
   if (next.rentalMode !== "perFoot") next.rentalMode = "flat";
   next.rentalOn = raw.rentalOn === undefined ? base.rentalOn : !!raw.rentalOn;
+  if (!migrated && isOldDefaultCac(raw.cac)) next.cac = base.cac;
+  if (!migrated) {
+    storageSet(CAC_MIGRATION_KEY, "1");
+    storageSet(STATE_KEY, JSON.stringify(next));
+  }
   return next;
 }
 

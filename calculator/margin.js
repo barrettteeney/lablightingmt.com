@@ -23,7 +23,7 @@ export const DEFAULTS = {
   rentalPerFoot: "",
   laborPerFoot: "2",
   techs: "2",
-  cac: "300",
+  cac: "250",
   overheadPct: "0",
   warrantyPct: "0",
   otherCosts: "0",
